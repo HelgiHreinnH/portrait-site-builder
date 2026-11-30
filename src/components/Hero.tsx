@@ -104,7 +104,7 @@ export function Hero() {
               viewport={{ once: true }}
               transition={shouldReduceMotion ? { duration: 0.1 } : { duration: 1, delay: 0, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="block font-display text-5xl md:text-7xl lg:text-8xl xl:text-[8rem] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-foreground">
+              <span className="block font-display text-5xl md:text-[length:var(--hero-fs)] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-foreground">
                 turn
               </span>
             </motion.div>
@@ -115,7 +115,7 @@ export function Hero() {
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="block font-display text-5xl md:text-7xl lg:text-8xl xl:text-[8rem] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-foreground" style={{ minHeight: '1.1em' }}>
+              <span className="block font-display text-5xl md:text-[length:var(--hero-fs)] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-foreground" style={{ minHeight: '1.1em' }}>
                 <AnimatePresence mode="wait">
                   <TypewriterWord
                     key={`top-${topIndex}`}
@@ -133,7 +133,7 @@ export function Hero() {
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="block font-display text-5xl md:text-7xl lg:text-8xl xl:text-[8rem] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-foreground">
+              <span className="block font-display text-5xl md:text-[length:var(--hero-fs)] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-foreground">
                 into
               </span>
             </motion.div>
@@ -144,7 +144,7 @@ export function Hero() {
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="block font-display text-5xl md:text-7xl lg:text-8xl xl:text-[8rem] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-user-blue" style={{ minHeight: '1.1em' }}>
+              <span className="block font-display text-5xl md:text-[length:var(--hero-fs)] font-bold tracking-[-0.03em] leading-[0.9] uppercase text-user-blue" style={{ minHeight: '1.1em' }}>
                 <AnimatePresence mode="wait">
                   <TypewriterWord
                     key={`bottom-${bottomIndex}`}
