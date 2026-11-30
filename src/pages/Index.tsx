@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { useKeepSectionOnResize } from "@/hooks/useKeepSectionOnResize";
 import { Intro } from "@/components/Intro";
 import { Hero } from "@/components/Hero";
 import { Fields } from "@/components/Fields";
@@ -11,6 +12,8 @@ import { GlobalAmbientLayer } from "@/components/GlobalAmbientLayer";
 
 const Index = () => {
   const location = useLocation();
+  const containerRef = useRef<HTMLDivElement>(null);
+  useKeepSectionOnResize(containerRef);
 
   useEffect(() => {
     if (location.hash) {
@@ -24,11 +27,11 @@ const Index = () => {
   return (
     <>
       {/* <GlobalAmbientLayer /> */}
-      <div className="relative z-10 snap-container">
-        <div className="snap-section">
+      <div ref={containerRef} className="relative z-10 snap-container">
+        <div className="snap-section flow">
           <Hero />
         </div>
-        <div className="snap-section" id="intro">
+        <div className="snap-section flow" id="intro">
           <Intro />
         </div>
         <div className="snap-section flow" id="fields">

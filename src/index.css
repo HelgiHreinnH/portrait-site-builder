@@ -79,26 +79,41 @@
 :root {
   --section-px: 1.5rem;
   --section-px-md: 2.5rem;
-  --section-pt: calc(5rem + 48px);
-  --section-pb: 4.5rem;
+  --section-pt: clamp(6rem, 14svh, 8rem);
+  --section-pb: clamp(2.5rem, 8svh, 4.5rem);
   --section-max-w: 80rem;
   --section-gap: 1rem;
   /* Card row height: shrinks on short windows, never taller than 560px */
-  --card-h: clamp(480px, calc(100vh - 23rem), 560px);
+  --card-h: clamp(340px, calc(100svh - var(--section-pt) - var(--section-pb) - 11rem), 560px);
+  /* Hero headline: limited by width AND height so four lines always fit */
+  --hero-fs: clamp(3rem, min(9.4vw, 15svh), 8rem);
+  /* Illustration height inside cards: follows window height */
+  --img-h: clamp(88px, 20svh, 166px);
 }
 
 .snap-container {
   height: 100vh;
+  height: 100svh;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
 
+/* When the window is shorter than the content, mandatory snapping fights the
+   visitor (Safari can make the lower part of a tall section unreachable). */
+@media (min-width: 768px) and (max-height: 820px) {
+  .snap-container {
+    scroll-snap-type: y proximity;
+  }
+}
+
 .snap-section {
   scroll-snap-align: start;
   height: 100vh;
   max-height: 100vh;
+  height: 100svh;
+  max-height: 100svh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -109,6 +124,8 @@
   scroll-snap-align: start;
   height: 100vh;
   max-height: 100vh;
+  height: 100svh;
+  max-height: 100svh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -147,6 +164,7 @@
   .snap-section-hscroll.flow {
     height: auto;
     min-height: 100vh;
+    min-height: 100svh;
     max-height: none;
     overflow-x: clip;
     overflow-y: visible;
